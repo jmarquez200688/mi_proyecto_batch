@@ -1,0 +1,39 @@
+# Archivos de sistema macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Python & Entornos
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.venv/
+env/
+venv/
+*.egg-info/
+
+# Jupyter Notebooks & Checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# Datos (Ignora archivos pesados pero conserva las carpetas con .gitkeep)
+data/01_raw/*
+!data/01_raw/.gitkeep
+data/02_processed/*
+!data/02_processed/.gitkeep
+data/03_output/*
+!data/03_output/.gitkeep
+
+# Modelos entrenados / binarios pesados (>50MB o binarios)
+models/*.pkl
+models/*.joblib
+models/*.h5
+models/*.onnx
+!models/.gitkeep
+
+# Logs y métricas temporales
+*.log
+runs/
+wandb/
