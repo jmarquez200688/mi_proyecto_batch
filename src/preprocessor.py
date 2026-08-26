@@ -11,10 +11,17 @@ def limpiar_lote_diario(df):
     df_clean['dia_semana_compra'] = df_clean['order_purchase_timestamp'].dt.dayofweek
     
     # 2. Inyectar la Inteligencia del Vendedor
-    # Cargamos la tabla que acabas de exportar desde Jupyter
     ruta_reputacion = 'data/02_processed/reputacion_vendedores.csv'
     if os.path.exists(ruta_reputacion):
         reputacion = pd.read_csv(ruta_reputacion)
+        
+        # --- EL PARCHE DE SEGURIDAD ---
+        # Si el lote crudo ya trae esta columna por accidente (como nuestro lote de prueba), 
+        # la eliminamos para evitar que Pandas cree las columnas _x e _y
+        if 'pct_retraso_vendedor' in df_clean.columns:
+            df_clean = df_clean.drop(columns=['pct_retraso_vendedor'])
+        # ------------------------------
+        
         # Unimos el historial con los datos del día usando el seller_id
         df_clean = df_clean.merge(reputacion, on='seller_id', how='left')
         
